@@ -1,30 +1,32 @@
 class MyQueue:
 
     def __init__(self):
-        self.main = []
-        self.backup = []
-        self.top = 0
+        self.first = []
+        self.second = []
+
 
     def push(self, x: int) -> None:
-        if not self.main:
-            self.top = x
-        self.main.append(x)
+        if not self.first:
+            while self.second:
+                self.first.append(self.second.pop())
+        self.first.append(x)
+
 
     def pop(self) -> int:
-        while len(self.main) > 1:
-            self.backup.append(self.main.pop())
-        res = self.main.pop()
-        if self.backup:
-            self.top = self.backup[-1]
-        while self.backup:
-            self.main.append(self.backup.pop())
-        return res
+        if not self.second:
+            while self.first:
+                self.second.append(self.first.pop())
+        return self.second.pop()
+
 
     def peek(self) -> int:
-        return self.top
+        if not self.second:
+            while self.first:
+                self.second.append(self.first.pop())
+        return self.second[-1]
 
     def empty(self) -> bool:
-        return not self.main
+        return len(self.first) == 0 and len(self.second) == 0
 
 
 # Your MyQueue object will be instantiated and called as such:
